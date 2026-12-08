@@ -24,7 +24,7 @@ mc_special = [skey for skey in samples if skey not in ('Fake', 'DATA', 'qqZHglug
 eleWP = 'mvaFall17V2Iso_WP90'
 muWP  = 'cut_Tight_HWWW'
 
-header_dir = "/afs/cern.ch/user/a/araghav/Analyses/Run3/PlotsConfigurationsRun3/Hgg/2018UL/"
+header_dir = "/afs/cern.ch/user/a/araghav/Analysis/PlotsConfigurationsRun3/Hgg/2018UL/"
 header_path = os.path.join(header_dir, "headers.h")
 
 if not os.path.exists(header_path):
@@ -570,7 +570,7 @@ aliases['hole_veto'] = {
 mva_vars = [
     'Lepton_pt[1]',
     'ptll',
-    'mll',
+    # 'mll',
     'LowestQGLJet_pt1',
     'LowestQGLJet_mass1',
     'qgl_j1_lowestqgl',
@@ -585,5 +585,5 @@ mva_vars = [
 
 aliases['bdt_score'] = {
     'linesToAdd': [f'#include "{header_path}"'],
-    'expr': 'eval_xgboost(' + ', '.join(mva_vars) + ')',
+    'expr': 'eval_xgboost(event, ' + ', '.join(mva_vars) + ')',
 }

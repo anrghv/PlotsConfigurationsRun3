@@ -1,276 +1,276 @@
-# plot configuration
+# # plot configuration
 
-# Groups of samples to improve the plots.
-# If not defined, normal plots is used
+# # Groups of samples to improve the plots.
+# # If not defined, normal plots is used
 
-groupPlot = {}
-
-
-
-groupPlot['VVV']  = {  
-    'nameHR'   : 'VVV',
-    'isSignal' : 0,
-    'color'    : 857, # kAzure -3  
-    'samples'  : ['VVV']
-}
-
-groupPlot['VV']  = {  
-    'nameHR'   : "VV",
-    'isSignal' : 0,
-    'color'    : 400,   # kViolet + 1  
-    'samples'  : ['WZ','WW','ZZ']
-}
-
-groupPlot['Vg']  = {
-    'nameHR' : "V#gamma/V#gamma*",
-    'isSignal' : 0,
-    #'color'    : 810,   # kOrange + 10
-    'color'    : 408,   # kGreen - 10
-    'samples'  : ['Vg','VgS']
-}
-
-
-groupPlot['top']  = {  
-    'nameHR'   : 'Top',
-    'isSignal' : 0,
-    'color'    : 617,   # kYellow
-    'samples'  : ['top']
-}
-
-
-groupPlot['DY']  = {  
-    'nameHR'   : "DY",
-    'isSignal' : 0,
-    'color'    : 418,    # kGreen+2
-    'samples'  : ['DY']
-}
-
-
-groupPlot['Higgs']  = {  
-    'nameHR'   : 'H>WW/#tau#tau',
-    'isSignal' : 0,
-    'color'    : 634, # kRed+2 
-    'samples'  : ['ggH_hww','qqH_hww','ZH_hww','ggZH_hww','ttH_hww','ggH_htt','qqH_htt','ZH_htt']
-}
-
-
-groupPlot['Hgluglu']  = {  
-    'nameHR'   : 'H>gluglu x 100',
-    'isSignal' : 1,
-    'color'    : 632, # kRed 
-    'samples'  : ['Hgluglu']
-}
+# groupPlot = {}
 
 
 
-# keys here must match keys in samples.py    
+# groupPlot['VVV']  = {  
+#     'nameHR'   : 'VVV',
+#     'isSignal' : 0,
+#     'color'    : 857, # kAzure -3  
+#     'samples'  : ['VVV']
+# }
 
-plot = {}
+# groupPlot['VV']  = {  
+#     'nameHR'   : "VV",
+#     'isSignal' : 0,
+#     'color'    : 400,   # kViolet + 1  
+#     'samples'  : ['WZ','WW','ZZ']
+# }
 
-
-plot['top'] = {   
-    'nameHR' : 'top',
-    'color'    : 400,   # kYellow
-    'isSignal' : 0,
-    'isData'   : 0, 
-    'scale'    : 1.0,
-}
-
-plot['DY']  = {  
-    'nameHR'   : 'DY',
-    'color'    : 418,    # kGreen+2
-    'isSignal' : 0,
-    'isData'   : 0, 
-    'scale'    : 1.0,
-}
-
-plot['WW']  = {  
-    'nameHR'   : 'WW',
-    'color'    : 432,    # kCyan
-    'isSignal' : 0,
-    'isData'   : 0, 
-    'scale'    : 1.0,
-}
-
-plot['Vg']  = {
-    'nameHR'   : 'Vg',
-    'color'    : 859, # kAzure -1  
-    'isSignal' : 0,
-    'isData'   : 0,
-    'scale'    : 1.0
-}
-
-plot['VgS']  = { 
-    'nameHR'   : 'VgS',
-    'color'    : 859, # kAzure -1  
-    'isSignal' : 0,
-    'isData'   : 0,
-    'scale'    : 1.0
-}
-
-plot['WZ']  = {
-    'nameHR'   : 'WZ',
-    'color'    : 858, # kAzure -2  
-    'isSignal' : 0,
-    'isData'   : 0,
-    'scale'    : 1.138 # NLO -> NNLO k-factor!
-}
-
-plot['ZZ']  = { 
-    'nameHR'   : 'ZZ',
-    'color'    : 858, # kAzure -2  
-    'isSignal' : 0,
-    'isData'   : 0,
-    'scale'    : 1.0
-}
-
-plot['VVV']  = { 
-    'nameHR'   : 'VVV',
-    'color'    : 857, # kAzure -3  
-    'isSignal' : 0,
-    'isData'   : 0,
-    'scale'    : 1.0
-}
-
-###########
-# Signals #
-###########
-
-plot['Hgluglu'] = {
-    'nameHR'   : 'Hgluglu',
-    'color'    : 632, # kRed 
-    'isSignal' : 2,
-    'isData'   : 0,    
-    'scale'    : 100
-    #'scale'    : 0.000033658   # I missed the BR Z>ll and a *1000 too much
-}
+# groupPlot['Vg']  = {
+#     'nameHR' : "V#gamma/V#gamma*",
+#     'isSignal' : 0,
+#     #'color'    : 810,   # kOrange + 10
+#     'color'    : 408,   # kGreen - 10
+#     'samples'  : ['Vg','VgS']
+# }
 
 
-#####################
-# Other backgrounds #
-#####################
-
-# HWW 
-
-plot['ggH_hww'] = {
-    'nameHR'   : 'ggH_hww',
-    'color'    : 632, # kRed 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
-
-plot['qqH_hww'] = {
-    'nameHR'   : 'qqH_hww',
-    'color'    : 632+1, # kRed+1 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
-
-plot['ZH_hww'] = {
-    'nameHR'   : 'ZH_hww',
-    'color'    : 632+3, # kRed+3 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
-
-plot['ggZH_hww'] = {
-    'nameHR'   : 'ggZH_hww',
-    'color'    : 632+4, # kRed+4
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
-
-plot['WH_hww_plus'] = {
-    'nameHR'   : 'WH_hww_plus',
-    'color'    : 632+2, # kRed+2 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 10
-}
-
-plot['WH_hww_minus'] = {
-    'nameHR'   : 'WH_hww_minus',
-    'color'    : 600, # kBlue 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 10
-}
-
-plot['ttH_hww'] = {
-    'nameHR'   : 'ttH_hww',
-    'color'    : 632+3, # kRed+3 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
+# groupPlot['top']  = {  
+#     'nameHR'   : 'Top',
+#     'isSignal' : 0,
+#     'color'    : 617,   # kYellow
+#     'samples'  : ['top']
+# }
 
 
-# Htautau
-
-plot['ggH_htt'] = {
-    'nameHR'   : 'ggH_htt',
-    'color'    : 632, # kRed 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
-
-plot['qqH_htt'] = {
-    'nameHR'   : 'qqH_htt',
-    'color'    : 632+1, # kRed+1 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
-
-plot['ZH_htt'] = {
-    'nameHR'   : 'ZH_htt',
-    'color'    : 632+3, # kRed+3 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 1
-}
-
-plot['WH_htt_plus'] = {
-    'nameHR'   : 'WH_htt_plus',
-    'color'    : 632+2, # kRed+2 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 10
-}
-
-plot['WH_htt_minus'] = {
-    'nameHR'   : 'WH_htt_minus',
-    'color'    : 632+2, # kRed+2 
-    'isSignal' : 0,
-    'isData'   : 0,    
-    'scale'    : 10
-}
+# groupPlot['DY']  = {  
+#     'nameHR'   : "DY",
+#     'isSignal' : 0,
+#     'color'    : 418,    # kGreen+2
+#     'samples'  : ['DY']
+# }
 
 
-########
-# Data #
-########
-'''
-plot['DATA']  = { 
-    'nameHR'   : 'Data',
-    'color'    : 1 ,  
-    'isSignal' : 0,
-    'isData'   : 1,
-    'isBlind'  : 0
-}
+# groupPlot['Higgs']  = {  
+#     'nameHR'   : 'H>WW/#tau#tau',
+#     'isSignal' : 0,
+#     'color'    : 634, # kRed+2 
+#     'samples'  : ['ggH_hww','qqH_hww','ZH_hww','ggZH_hww','ttH_hww','ggH_htt','qqH_htt','ZH_htt']
+# }
 
-'''
-# Define legend
 
-legend = {}
+# groupPlot['Hgluglu']  = {  
+#     'nameHR'   : 'H>gluglu x 100',
+#     'isSignal' : 1,
+#     'color'    : 632, # kRed 
+#     'samples'  : ['Hgluglu']
+# }
 
-legend['lumi'] = 'L = 59.56 fb^{-1}'
-legend['sqrt'] = '13 TeV'
+
+
+# # keys here must match keys in samples.py    
+
+# plot = {}
+
+
+# plot['top'] = {   
+#     'nameHR' : 'top',
+#     'color'    : 400,   # kYellow
+#     'isSignal' : 0,
+#     'isData'   : 0, 
+#     'scale'    : 1.0,
+# }
+
+# plot['DY']  = {  
+#     'nameHR'   : 'DY',
+#     'color'    : 418,    # kGreen+2
+#     'isSignal' : 0,
+#     'isData'   : 0, 
+#     'scale'    : 1.0,
+# }
+
+# plot['WW']  = {  
+#     'nameHR'   : 'WW',
+#     'color'    : 432,    # kCyan
+#     'isSignal' : 0,
+#     'isData'   : 0, 
+#     'scale'    : 1.0,
+# }
+
+# plot['Vg']  = {
+#     'nameHR'   : 'Vg',
+#     'color'    : 859, # kAzure -1  
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0
+# }
+
+# plot['VgS']  = { 
+#     'nameHR'   : 'VgS',
+#     'color'    : 859, # kAzure -1  
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0
+# }
+
+# plot['WZ']  = {
+#     'nameHR'   : 'WZ',
+#     'color'    : 858, # kAzure -2  
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.138 # NLO -> NNLO k-factor!
+# }
+
+# plot['ZZ']  = { 
+#     'nameHR'   : 'ZZ',
+#     'color'    : 858, # kAzure -2  
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0
+# }
+
+# plot['VVV']  = { 
+#     'nameHR'   : 'VVV',
+#     'color'    : 857, # kAzure -3  
+#     'isSignal' : 0,
+#     'isData'   : 0,
+#     'scale'    : 1.0
+# }
+
+# ###########
+# # Signals #
+# ###########
+
+# plot['Hgluglu'] = {
+#     'nameHR'   : 'Hgluglu',
+#     'color'    : 632, # kRed 
+#     'isSignal' : 2,
+#     'isData'   : 0,    
+#     'scale'    : 100
+#     #'scale'    : 0.000033658   # I missed the BR Z>ll and a *1000 too much
+# }
+
+
+# #####################
+# # Other backgrounds #
+# #####################
+
+# # HWW 
+
+# plot['ggH_hww'] = {
+#     'nameHR'   : 'ggH_hww',
+#     'color'    : 632, # kRed 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+# plot['qqH_hww'] = {
+#     'nameHR'   : 'qqH_hww',
+#     'color'    : 632+1, # kRed+1 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+# plot['ZH_hww'] = {
+#     'nameHR'   : 'ZH_hww',
+#     'color'    : 632+3, # kRed+3 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+# plot['ggZH_hww'] = {
+#     'nameHR'   : 'ggZH_hww',
+#     'color'    : 632+4, # kRed+4
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+# plot['WH_hww_plus'] = {
+#     'nameHR'   : 'WH_hww_plus',
+#     'color'    : 632+2, # kRed+2 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 10
+# }
+
+# plot['WH_hww_minus'] = {
+#     'nameHR'   : 'WH_hww_minus',
+#     'color'    : 600, # kBlue 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 10
+# }
+
+# plot['ttH_hww'] = {
+#     'nameHR'   : 'ttH_hww',
+#     'color'    : 632+3, # kRed+3 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+
+# # Htautau
+
+# plot['ggH_htt'] = {
+#     'nameHR'   : 'ggH_htt',
+#     'color'    : 632, # kRed 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+# plot['qqH_htt'] = {
+#     'nameHR'   : 'qqH_htt',
+#     'color'    : 632+1, # kRed+1 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+# plot['ZH_htt'] = {
+#     'nameHR'   : 'ZH_htt',
+#     'color'    : 632+3, # kRed+3 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 1
+# }
+
+# plot['WH_htt_plus'] = {
+#     'nameHR'   : 'WH_htt_plus',
+#     'color'    : 632+2, # kRed+2 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 10
+# }
+
+# plot['WH_htt_minus'] = {
+#     'nameHR'   : 'WH_htt_minus',
+#     'color'    : 632+2, # kRed+2 
+#     'isSignal' : 0,
+#     'isData'   : 0,    
+#     'scale'    : 10
+# }
+
+
+# ########
+# # Data #
+# ########
+# '''
+# plot['DATA']  = { 
+#     'nameHR'   : 'Data',
+#     'color'    : 1 ,  
+#     'isSignal' : 0,
+#     'isData'   : 1,
+#     'isBlind'  : 0
+# }
+
+# '''
+# # Define legend
+
+# legend = {}
+
+# legend['lumi'] = 'L = 59.56 fb^{-1}'
+# legend['sqrt'] = '13 TeV'
 
 
 
@@ -282,40 +282,40 @@ legend['sqrt'] = '13 TeV'
 ##################################################################################################
 
 # for bdt 
-# groupPlot = {}
+groupPlot = {}
 
-# groupPlot['DY'] = {
-#     'nameHR'   : 'DY',
-#     'isSignal' : 0,
-#     'color'    : 418,
-#     'samples'  : ['DY'],
-# }
+groupPlot['DY'] = {
+    'nameHR'   : 'DY',
+    'isSignal' : 0,
+    'color'    : 418,
+    'samples'  : ['DY'],
+}
 
-# groupPlot['Hgluglu'] = {
-#     'nameHR'   : 'H>gluglu x 100',
-#     'isSignal' : 1,
-#     'color'    : 632,
-#     'samples'  : ['Hgluglu'],
-# }
+groupPlot['Hgluglu'] = {
+    'nameHR'   : 'H>gluglu x 100',
+    'isSignal' : 1,
+    'color'    : 632,
+    'samples'  : ['Hgluglu'],
+}
 
-# plot = {}
+plot = {}
 
-# plot['DY'] = {
-#     'nameHR'   : 'DY',
-#     'color'    : 418,
-#     'isSignal' : 0,
-#     'isData'   : 0,
-#     'scale'    : 1.0,
-# }
+plot['DY'] = {
+    'nameHR'   : 'DY',
+    'color'    : 418,
+    'isSignal' : 0,
+    'isData'   : 0,
+    'scale'    : 1.0,
+}
 
-# plot['Hgluglu'] = {
-#     'nameHR'   : 'Hgluglu',
-#     'color'    : 632,
-#     'isSignal' : 1,
-#     'isData'   : 0,
-#     'scale'    : 100,
-# }
+plot['Hgluglu'] = {
+    'nameHR'   : 'Hgluglu',
+    'color'    : 632,
+    'isSignal' : 1,
+    'isData'   : 0,
+    'scale'    : 100,
+}
 
-# legend = {}
-# legend['lumi'] = 'L = 59.56 fb^{-1}'
-# legend['sqrt'] = '13 TeV'
+legend = {}
+legend['lumi'] = 'L = 59.56 fb^{-1}'
+legend['sqrt'] = '13 TeV'

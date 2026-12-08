@@ -1,4 +1,4 @@
-# Configuration file for charge asymmetry WHSS analysis using the UL 2018 dataset
+# Configuration file for Hgg analysis using the UL 2018 dataset
 
 import sys,inspect
 
@@ -8,7 +8,7 @@ if any(machine in os.uname()[1] for machine in ['portal','bms']):
     site = 'kit'
 
 # Tag used to identify the configuration folder version
-tag = '1911_Hgg_2018UL'
+tag = '0712_Hgg_2018UL'
 
 # File to use as runner script, default uses mkShapesRDF.shapeAnalysis.runner, otherwise specify path to script
 runnerFile = "default"

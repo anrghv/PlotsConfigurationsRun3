@@ -19,8 +19,8 @@ dataSteps    = 'DATAl1loose2018v9__l2loose__l2tightOR2018v9'
 ##############################################
 
 treeBaseDir = '/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano'
-# limitFiles  = -1  # why on earth would you want to limit the number of files? Debug reason??
-limitFiles  = 1  # why on earth would you want to limit the number of files? Debug reason??
+limitFiles  = -1  # why on earth would you want to limit the number of files? Debug reason??
+# limitFiles  = 1  # why on earth would you want to limit the number of files? Debug reason??
 
 
 def makeMCDirectory(var=''):
@@ -215,233 +215,238 @@ samples['DY'] = {
     'FilesPerJob': 30,
 }
 
-
+###############################################################################################################
+###############################################################################################################
+###############################################################################################################
+###############################################################################################################
+###############################################################################################################
+###############################################################################################################
 ##### Top #######
 
-files = nanoGetSampleFiles(mcDirectory, 'TTTo2L2Nu') + \
-        nanoGetSampleFiles(mcDirectory, 'ST_s-channel') + \
-        nanoGetSampleFiles(mcDirectory, 'ST_t-channel_top') + \
-        nanoGetSampleFiles(mcDirectory, 'ST_t-channel_antitop') + \
-        nanoGetSampleFiles(mcDirectory, 'ST_tW_antitop') + \
-        nanoGetSampleFiles(mcDirectory, 'ST_tW_top')
+# files = nanoGetSampleFiles(mcDirectory, 'TTTo2L2Nu') + \
+#         nanoGetSampleFiles(mcDirectory, 'ST_s-channel') + \
+#         nanoGetSampleFiles(mcDirectory, 'ST_t-channel_top') + \
+#         nanoGetSampleFiles(mcDirectory, 'ST_t-channel_antitop') + \
+#         nanoGetSampleFiles(mcDirectory, 'ST_tW_antitop') + \
+#         nanoGetSampleFiles(mcDirectory, 'ST_tW_top')
 
-samples['top'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'FilesPerJob': 30,
-}
-addSampleWeight(samples,'top','TTTo2L2Nu','Top_pTrw')
+# samples['top'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'FilesPerJob': 30,
+# }
+# addSampleWeight(samples,'top','TTTo2L2Nu','Top_pTrw')
 
-### WW #######
+# ### WW #######
 
-files = nanoGetSampleFiles(mcDirectory, 'WWTo2L2Nu')
+# files = nanoGetSampleFiles(mcDirectory, 'WWTo2L2Nu')
 
-samples['WW'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'FilesPerJob': 30,
-}
-
-
-
-############ Non-charge-flip backgrounds ############
-# In case we want to estimate the charge-flip
-# backgrounds in the signal region, we can use
-# data. But we have to subtract all the processes
-# not affected by charge-flip:
-# all but DY, WW, and top
-
-######## Vg ########
-files = nanoGetSampleFiles(mcDirectory, 'Wg_AMCNLOFXFX_01J') + \
-        nanoGetSampleFiles(mcDirectory, 'ZGToLLG')
-
-samples['Vg'] = {
-    'name': files,
-    'weight': mcCommonWeightNoMatch + '*(Gen_ZGstar_mass <= 0)*1',
-    'FilesPerJob': 30,
-}
-
-######## VgS ######## 
-files = nanoGetSampleFiles(mcDirectory, 'Wg_AMCNLOFXFX_01J') + \
-        nanoGetSampleFiles(mcDirectory, 'WZTo3LNu_mllmin0p1') + \
-        nanoGetSampleFiles(mcDirectory, 'ZGToLLG')
-
-samples['VgS'] = {
-    'name': files,
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30,
-}
-addSampleWeight(samples, 'VgS', 'Wg_AMCNLOFXFX_01J',  '((Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 0.1))*(gstarLow*0.94)')
-addSampleWeight(samples, 'VgS', 'WZTo3LNu_mllmin0p1', '((Gen_ZGstar_mass > 0.1)*(0.601644*58.59/4.666))*(gstarLow*0.94)')
-addSampleWeight(samples, 'VgS', 'ZGToLLG',            '(Gen_ZGstar_mass > 0)')
-
-
-############ WZ ############
-files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu_mllmin0p1') + \
-        nanoGetSampleFiles(mcDirectory, 'WZTo2Q2L_mllmin4p0')
-
-samples['WZ'] = {
-    'name': files,
-    'weight': mcCommonWeight + ' * (gstarHigh)*1',
-    'FilesPerJob': 30
-}
-addSampleWeight(samples, 'WZ', 'WZTo3LNu_mllmin0p1', '(0.601644*58.59/4.666)')
-
-
-############ ZZ ############
-files = nanoGetSampleFiles(mcDirectory, 'ZZTo2L2Nu') + \
-        nanoGetSampleFiles(mcDirectory, 'ZZTo2Q2L_mllmin4p0') + \
-        nanoGetSampleFiles(mcDirectory, 'ZZTo4L')
-
-samples['ZZ'] = {
-    'name': files,
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-
-
-########## VVV #########
-files = nanoGetSampleFiles(mcDirectory, 'ZZZ') + \
-        nanoGetSampleFiles(mcDirectory, 'WZZ') + \
-        nanoGetSampleFiles(mcDirectory, 'WWZ') + \
-        nanoGetSampleFiles(mcDirectory, 'WWW')
-
-samples['VVV'] = {
-    'name': files,
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-
-###########################################
-#############   SIGNALS  ##################
-###########################################
-
-signals = []
-
-############ ggH H->WW ############
-samples['ggH_hww'] = {
-    'name': nanoGetSampleFiles(mcDirectory, 'GluGluHToWWTo2L2Nu_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('ggH_hww')
-
-############ VBF H->WW ############
-samples['qqH_hww'] = {
-    'name': nanoGetSampleFiles(mcDirectory, 'VBFHToWWTo2L2Nu_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('qqH_hww')
-
-############ ZH H->WW ############
-samples['ZH_hww'] = {
-    'name':   nanoGetSampleFiles(mcDirectory, 'HZJ_HToWW_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('ZH_hww')
-
-samples['ggZH_hww'] = {
-    'name':   nanoGetSampleFiles(mcDirectory, 'GluGluZH_HToWWTo2L2Nu_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('ggZH_hww')
-
-############ WH H->WW ############
-samples['WH_hww_plus'] = {
-    'name':   nanoGetSampleFiles(mcDirectory, 'HWplusJ_HToWW_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('WH_hww_plus')
-
-samples['WH_hww_minus'] = {
-    'name':   nanoGetSampleFiles(mcDirectory, 'HWminusJ_HToWW_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-
-signals.append('WH_hww_minus')
-
-############ ttH ############
-samples['ttH_hww'] = {
-    'name':   nanoGetSampleFiles(mcDirectory, 'ttHToNonbb_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('ttH_hww')
-
-############ H->TauTau ############
-samples['ggH_htt'] = {
-    'name': nanoGetSampleFiles(mcDirectory, 'GluGluHToTauTau_M125_Powheg'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('ggH_htt')
-
-samples['qqH_htt'] = {
-    'name': nanoGetSampleFiles(mcDirectory, 'VBFHToTauTau_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('qqH_htt')
-
-samples['ZH_htt'] = {
-    'name': nanoGetSampleFiles(mcDirectory, 'ZHToTauTau_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('ZH_htt')
-
-############ WH H->TauTau ############
-samples['WH_htt_plus'] = {
-    'name':  nanoGetSampleFiles(mcDirectory, 'WplusHToTauTau_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('WH_htt_plus')
-
-samples['WH_htt_minus'] = {
-    'name':  nanoGetSampleFiles(mcDirectory, 'WminusHToTauTau_M125'),
-    'weight': mcCommonWeight + '*1',
-    'FilesPerJob': 30
-}
-signals.append('WH_htt_minus')
+# samples['WW'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'FilesPerJob': 30,
+# }
 
 
 
+# ############ Non-charge-flip backgrounds ############
+# # In case we want to estimate the charge-flip
+# # backgrounds in the signal region, we can use
+# # data. But we have to subtract all the processes
+# # not affected by charge-flip:
+# # all but DY, WW, and top
 
-###########################################
-################## DATA ###################
-###########################################
+# ######## Vg ########
+# files = nanoGetSampleFiles(mcDirectory, 'Wg_AMCNLOFXFX_01J') + \
+#         nanoGetSampleFiles(mcDirectory, 'ZGToLLG')
 
-samples['DATA'] = {
-  'name': [],
-  'weight': 'LepWPCut*METFilter_DATA*1',
-  'weights': [],
-  'isData': ['all'],
-  'FilesPerJob': 50
-}
+# samples['Vg'] = {
+#     'name': files,
+#     'weight': mcCommonWeightNoMatch + '*(Gen_ZGstar_mass <= 0)*1',
+#     'FilesPerJob': 30,
+# }
 
-for _, sd in DataRun:
-  for pd in DataSets:
-    tag_data = pd + '_' + sd
+# ######## VgS ######## 
+# files = nanoGetSampleFiles(mcDirectory, 'Wg_AMCNLOFXFX_01J') + \
+#         nanoGetSampleFiles(mcDirectory, 'WZTo3LNu_mllmin0p1') + \
+#         nanoGetSampleFiles(mcDirectory, 'ZGToLLG')
 
-    if (   ('DoubleMuon' in pd and 'Run2018B' in sd)
-        or ('DoubleMuon' in pd and 'Run2018D' in sd)
-        or ('SingleMuon' in pd and 'Run2018A' in sd)
-        or ('SingleMuon' in pd and 'Run2018B' in sd)
-        or ('SingleMuon' in pd and 'Run2018C' in sd)):
-        print("sd      = {}".format(sd))
-        print("pd      = {}".format(pd))
-        print("Old tag = {}".format(tag_data))
-        tag_data = tag_data.replace('v1','v2')
-        print("New tag = {}".format(tag_data))
+# samples['VgS'] = {
+#     'name': files,
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30,
+# }
+# addSampleWeight(samples, 'VgS', 'Wg_AMCNLOFXFX_01J',  '((Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 0.1))*(gstarLow*0.94)')
+# addSampleWeight(samples, 'VgS', 'WZTo3LNu_mllmin0p1', '((Gen_ZGstar_mass > 0.1)*(0.601644*58.59/4.666))*(gstarLow*0.94)')
+# addSampleWeight(samples, 'VgS', 'ZGToLLG',            '(Gen_ZGstar_mass > 0)')
 
-    files = nanoGetSampleFiles(dataDirectory, tag_data)
 
-    samples['DATA']['name'].extend(files)
-    addSampleWeight(samples, 'DATA', tag_data, DataTrig[pd])
+# ############ WZ ############
+# files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu_mllmin0p1') + \
+#         nanoGetSampleFiles(mcDirectory, 'WZTo2Q2L_mllmin4p0')
+
+# samples['WZ'] = {
+#     'name': files,
+#     'weight': mcCommonWeight + ' * (gstarHigh)*1',
+#     'FilesPerJob': 30
+# }
+# addSampleWeight(samples, 'WZ', 'WZTo3LNu_mllmin0p1', '(0.601644*58.59/4.666)')
+
+
+# ############ ZZ ############
+# files = nanoGetSampleFiles(mcDirectory, 'ZZTo2L2Nu') + \
+#         nanoGetSampleFiles(mcDirectory, 'ZZTo2Q2L_mllmin4p0') + \
+#         nanoGetSampleFiles(mcDirectory, 'ZZTo4L')
+
+# samples['ZZ'] = {
+#     'name': files,
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+
+
+# ########## VVV #########
+# files = nanoGetSampleFiles(mcDirectory, 'ZZZ') + \
+#         nanoGetSampleFiles(mcDirectory, 'WZZ') + \
+#         nanoGetSampleFiles(mcDirectory, 'WWZ') + \
+#         nanoGetSampleFiles(mcDirectory, 'WWW')
+
+# samples['VVV'] = {
+#     'name': files,
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+
+# ###########################################
+# #############   SIGNALS  ##################
+# ###########################################
+
+# signals = []
+
+# ############ ggH H->WW ############
+# samples['ggH_hww'] = {
+#     'name': nanoGetSampleFiles(mcDirectory, 'GluGluHToWWTo2L2Nu_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('ggH_hww')
+
+# ############ VBF H->WW ############
+# samples['qqH_hww'] = {
+#     'name': nanoGetSampleFiles(mcDirectory, 'VBFHToWWTo2L2Nu_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('qqH_hww')
+
+# ############ ZH H->WW ############
+# samples['ZH_hww'] = {
+#     'name':   nanoGetSampleFiles(mcDirectory, 'HZJ_HToWW_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('ZH_hww')
+
+# samples['ggZH_hww'] = {
+#     'name':   nanoGetSampleFiles(mcDirectory, 'GluGluZH_HToWWTo2L2Nu_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('ggZH_hww')
+
+# ############ WH H->WW ############
+# samples['WH_hww_plus'] = {
+#     'name':   nanoGetSampleFiles(mcDirectory, 'HWplusJ_HToWW_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('WH_hww_plus')
+
+# samples['WH_hww_minus'] = {
+#     'name':   nanoGetSampleFiles(mcDirectory, 'HWminusJ_HToWW_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+
+# signals.append('WH_hww_minus')
+
+# ############ ttH ############
+# samples['ttH_hww'] = {
+#     'name':   nanoGetSampleFiles(mcDirectory, 'ttHToNonbb_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('ttH_hww')
+
+# ############ H->TauTau ############
+# samples['ggH_htt'] = {
+#     'name': nanoGetSampleFiles(mcDirectory, 'GluGluHToTauTau_M125_Powheg'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('ggH_htt')
+
+# samples['qqH_htt'] = {
+#     'name': nanoGetSampleFiles(mcDirectory, 'VBFHToTauTau_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('qqH_htt')
+
+# samples['ZH_htt'] = {
+#     'name': nanoGetSampleFiles(mcDirectory, 'ZHToTauTau_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('ZH_htt')
+
+# ############ WH H->TauTau ############
+# samples['WH_htt_plus'] = {
+#     'name':  nanoGetSampleFiles(mcDirectory, 'WplusHToTauTau_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('WH_htt_plus')
+
+# samples['WH_htt_minus'] = {
+#     'name':  nanoGetSampleFiles(mcDirectory, 'WminusHToTauTau_M125'),
+#     'weight': mcCommonWeight + '*1',
+#     'FilesPerJob': 30
+# }
+# signals.append('WH_htt_minus')
+
+
+
+
+# ###########################################
+# ################## DATA ###################
+# ###########################################
+
+# samples['DATA'] = {
+#   'name': [],
+#   'weight': 'LepWPCut*METFilter_DATA*1',
+#   'weights': [],
+#   'isData': ['all'],
+#   'FilesPerJob': 50
+# }
+
+# for _, sd in DataRun:
+#   for pd in DataSets:
+#     tag_data = pd + '_' + sd
+
+#     if (   ('DoubleMuon' in pd and 'Run2018B' in sd)
+#         or ('DoubleMuon' in pd and 'Run2018D' in sd)
+#         or ('SingleMuon' in pd and 'Run2018A' in sd)
+#         or ('SingleMuon' in pd and 'Run2018B' in sd)
+#         or ('SingleMuon' in pd and 'Run2018C' in sd)):
+#         print("sd      = {}".format(sd))
+#         print("pd      = {}".format(pd))
+#         print("Old tag = {}".format(tag_data))
+#         tag_data = tag_data.replace('v1','v2')
+#         print("New tag = {}".format(tag_data))
+
+#     files = nanoGetSampleFiles(dataDirectory, tag_data)
+
+#     samples['DATA']['name'].extend(files)
+#     addSampleWeight(samples, 'DATA', tag_data, DataTrig[pd])
     
